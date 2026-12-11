@@ -4,7 +4,7 @@ from typing import NoReturn
 
 
 def handle_arg_exceptions(e) -> NoReturn:
-    print(f"Caught error: {e}")
+    sys.stderr.write(f"Caught error: {e}\n")
     sys.exit(1)
 
 
