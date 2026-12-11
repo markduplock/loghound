@@ -1,3 +1,4 @@
+import os
 import sys
 from typing import NoReturn
 
@@ -14,10 +15,11 @@ def read_file(filename: str) -> str:
     return content
 
 
-def handle_parsing_args(filename):
-    if filename:
-        # check the filename exists
-        pass
+def handle_parsing_args(filename) -> None:
+    if os.path.exists(filename):
+        print(read_file(filename))  # Debug to show file is working
+    else:
+        handle_arg_exceptions("File does not exist")
 
 
 def get_args() -> None:
