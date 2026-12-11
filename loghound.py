@@ -1,5 +1,6 @@
 import os
 import sys
+from genericpath import isdir
 from typing import NoReturn
 
 
@@ -17,7 +18,10 @@ def read_file(filename: str) -> str:
 
 def handle_parsing_args(filename) -> None:
     if os.path.exists(filename):
-        print(read_file(filename))  # Debug to show file is working
+        if os.path.isdir(filename):
+            handle_arg_exceptions("Directory path")
+        else:
+            print(read_file(filename))  # Debug to show file is working
     else:
         handle_arg_exceptions("File does not exist")
 
