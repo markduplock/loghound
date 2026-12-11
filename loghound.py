@@ -14,20 +14,22 @@ def read_file(filename: str) -> str:
     return content
 
 
-def get_args() -> str:
+def handle_parsing_args(filename):
+    if filename:
+        # check the filename exists
+        pass
+
+
+def get_args() -> None:
     try:
         f: str = sys.argv[1]
-        return f
+        handle_parsing_args(f)
     except IndexError as e:
         handle_arg_exceptions(e)
 
 
 def main() -> None:
-    filename: str = get_args()
-    if filename:
-        print(read_file(filename))
-    else:
-        pass
+    get_args()
 
 
 if __name__ == "__main__":
