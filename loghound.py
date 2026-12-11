@@ -1,4 +1,10 @@
 import sys
+from typing import NoReturn
+
+
+def handle_arg_exceptions(e) -> NoReturn:
+    print(f"Caught error: {e}")
+    sys.exit(1)
 
 
 def read_file(filename: str) -> str:
@@ -9,13 +15,19 @@ def read_file(filename: str) -> str:
 
 
 def get_args() -> str:
-    f: str = sys.argv[1]
-    return f
+    try:
+        f: str = sys.argv[1]
+        return f
+    except IndexError as e:
+        handle_arg_exceptions(e)
 
 
 def main() -> None:
     filename: str = get_args()
-    print(read_file(filename))
+    if filename:
+        print(read_file(filename))
+    else:
+        pass
 
 
 if __name__ == "__main__":
