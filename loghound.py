@@ -1,6 +1,5 @@
 import os
 import sys
-from genericpath import isdir
 from typing import NoReturn
 
 
@@ -20,13 +19,18 @@ def handle_parsing_args(filename) -> None:
     if os.path.exists(filename):
         if os.path.isdir(filename):
             handle_arg_exceptions("Directory path")
-        else:
-            print(read_file(filename))  # Debug to show file is working
+        if not os.access(filename, os.R_OK):
+            handle_arg_exceptions("File is not readable: Permission denied")
+
+        print(read_file(filename))  # Debug to show file is working
     else:
         handle_arg_exceptions("File does not exist")
 
 
 def get_args() -> None:
+    if len(sys.argv) > 2:
+        handle_arg_exceptions("Too many args")
+
     try:
         f: str = sys.argv[1]
         handle_parsing_args(f)
