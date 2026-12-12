@@ -9,14 +9,9 @@ def handle_exceptions(e) -> NoReturn:
 
 
 def read_file(filename: str) -> None:
-    # TODO: Fix this - it's rubbish
-    content = []
-
     try:
         with open(filename, "r") as file:
-            file_lines = file.readlines()
-        for line in file_lines:
-            content.append(line.rstrip())
+            file_content = [x.rstrip("\n") for x in file if x != "\n"]
 
     except FileNotFoundError:
         handle_exceptions("File not found")
@@ -27,7 +22,7 @@ def read_file(filename: str) -> None:
     except OSError:
         handle_exceptions("File read error")
 
-    handle_parsing_file_contents(content)
+    handle_parsing_file_contents(file_content)
 
 
 def handle_parsing_file_contents(content) -> None:
