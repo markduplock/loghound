@@ -3,39 +3,51 @@ import sys
 from typing import NoReturn
 
 
-def handle_arg_exceptions(e) -> NoReturn:
+def handle_exceptions(e) -> NoReturn:
     sys.stderr.write(f"Caught error: {e}\n")
     sys.exit(1)
 
 
-def read_file(filename: str) -> str:
-    with open(filename, "r") as file:
-        content = file.read()
+def read_file(filename: str) -> None:
+    try:
+        with open(filename, "r") as file:
+            content = file.read()
 
-    return content
+    except FileNotFoundError:
+        handle_exceptions("File not found")
+    except PermissionError:
+        handle_exceptions("Permission denied")
+    except UnicodeDecodeError:
+        handle_exceptions("Encoding error")
+    except OSError:
+        handle_exceptions("File read error")
+
+    handle_parsing_file_contents(content)
+
+
+def handle_parsing_file_contents(content):
+    if not content:
+        handle_exceptions("File contains no content")
+    else:
+        print(content)
 
 
 def handle_parsing_args(filename) -> None:
-    if os.path.exists(filename):
-        if os.path.isdir(filename):
-            handle_arg_exceptions("Directory path")
-        if not os.access(filename, os.R_OK):
-            handle_arg_exceptions("File is not readable: Permission denied")
+    if os.path.isdir(filename):
+        handle_exceptions("Directory path")
 
-        print(read_file(filename))  # Debug to show file is working
-    else:
-        handle_arg_exceptions("File does not exist")
+    read_file(filename)
 
 
 def get_args() -> None:
     if len(sys.argv) > 2:
-        handle_arg_exceptions("Too many args")
+        handle_exceptions("Too many args")
 
     try:
         f: str = sys.argv[1]
         handle_parsing_args(f)
     except IndexError as e:
-        handle_arg_exceptions(e)
+        handle_exceptions(e)
 
 
 def main() -> None:
