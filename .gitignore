@@ -7,3 +7,4 @@ env/
 .env.*
 project.md
 milestones.md
+test_*
