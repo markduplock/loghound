@@ -2,6 +2,8 @@ import os
 import sys
 from typing import NoReturn
 
+from dateutil import parser
+
 
 def handle_exceptions(e) -> NoReturn:
     sys.stderr.write(f"{e}\n")
@@ -11,8 +13,7 @@ def handle_exceptions(e) -> NoReturn:
 def read_file(filename: str) -> None:
     try:
         with open(filename, "r") as file:
-            file_content = [x.rstrip("\n") for x in file if x != "\n"]
-
+            file_content: list[str] = [x.rstrip("\n") for x in file if x != "\n"]
     except FileNotFoundError as e:
         handle_exceptions(e)
     except PermissionError as e:
@@ -33,10 +34,18 @@ def handle_parsing_file_contents(content) -> None:
             parse_log_entry(log_entry)
 
 
+def convert_datetime(date, time):
+    date_time = parser.parse(date + " " + time)
+    print(type(date_time))
+    return date_time
+
+
 def parse_log_entry(log_entry):
     # Right now this only supports the following format:
-    # {Timestamp} {Severity} {Message}
-    print(log_entry)
+    # {Date} {Time} {Severity} {Message}
+    log_entry = log_entry.split(" ", 3)  # This need fixing
+    date, time, severity, message = log_entry
+    print(convert_datetime(date, time))
 
 
 def handle_parsing_args(filename) -> None:
@@ -52,7 +61,6 @@ def get_args() -> None:
 
     try:
         f: str = sys.argv[1]
-
     except IndexError as e:
         handle_exceptions(e)
 
