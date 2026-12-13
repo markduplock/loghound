@@ -1,11 +1,10 @@
-import datetime
 import os
 import sys
 from typing import NoReturn
 
 
 def handle_exceptions(e) -> NoReturn:
-    sys.stderr.write(f"Caught error: {e}\n")
+    sys.stderr.write(f"{e}\n")
     sys.exit(1)
 
 
@@ -14,14 +13,14 @@ def read_file(filename: str) -> None:
         with open(filename, "r") as file:
             file_content = [x.rstrip("\n") for x in file if x != "\n"]
 
-    except FileNotFoundError:
-        handle_exceptions("File not found")
-    except PermissionError:
-        handle_exceptions("Permission denied")
-    except UnicodeDecodeError:
-        handle_exceptions("Encoding error")
-    except OSError:
-        handle_exceptions("File read error")
+    except FileNotFoundError as e:
+        handle_exceptions(e)
+    except PermissionError as e:
+        handle_exceptions(e)
+    except UnicodeDecodeError as e:
+        handle_exceptions(e)
+    except OSError as e:
+        handle_exceptions(e)
 
     handle_parsing_file_contents(file_content)
 
